@@ -26,6 +26,7 @@ import {
   drawLaurelWreath,
   drawPlaqueScallopBorder,
   drawPrismRefractions,
+  drawRankCardBackdrop,
   drawSparkle,
   drawSpotlightBeams,
   drawStarfield,
@@ -318,6 +319,10 @@ function renderRoyalGoldCyber(ctx, w, h, data, assets, theme) {
   ctx.lineTo(w * 0.052, rankBoxY + rankBoxH);
   ctx.closePath();
   ctx.fill();
+  ctx.save();
+  ctx.clip();
+  drawRankCardBackdrop(ctx, w * 0.052, rankBoxY, w * 0.588, rankBoxH, theme, 'royal');
+  ctx.restore();
   ctx.strokeStyle = createGoldGradient(ctx, w * 0.052, rankBoxY, w * 0.64, rankBoxY + rankBoxH);
   ctx.lineWidth = 2.8;
   ctx.stroke();
@@ -516,6 +521,10 @@ function renderNeonGenesisPortal(ctx, w, h, data, assets, theme) {
   pillBg.addColorStop(1, theme.cardBg2);
   ctx.fillStyle = pillBg;
   ctx.fill();
+  ctx.save();
+  ctx.clip();
+  drawRankCardBackdrop(ctx, pillX, pillY, pillW, pillH, theme, 'cyber');
+  ctx.restore();
   ctx.strokeStyle = createGoldCyberGradient(ctx, pillX, pillY, pillX + pillW, pillY + pillH);
   ctx.lineWidth = 3;
   ctx.stroke();
@@ -668,6 +677,10 @@ function renderObsidianDiamondVault(ctx, w, h, data, assets, theme) {
   cardBg.addColorStop(1, theme.cardBg2);
   ctx.fillStyle = cardBg;
   ctx.fill();
+  ctx.save();
+  ctx.clip();
+  drawRankCardBackdrop(ctx, cardX, cardY, cardW, cardH, theme, 'diamond');
+  ctx.restore();
   ctx.strokeStyle = createGoldGradient(ctx, cardX, cardY, cardX + cardW, cardY + cardH);
   ctx.lineWidth = 3;
   ctx.stroke();
@@ -940,6 +953,10 @@ function renderQuantumCyberGrid(ctx, w, h, data, assets, theme) {
   chamferRectPath(ctx, barX, barY, barW, barH, 20);
   ctx.fillStyle = theme.cardBg1;
   ctx.fill();
+  ctx.save();
+  ctx.clip();
+  drawRankCardBackdrop(ctx, barX, barY, barW, barH, theme, 'cyber');
+  ctx.restore();
   ctx.strokeStyle = createGoldGradient(ctx, barX, barY, barX + barW, barY + barH);
   ctx.lineWidth = 3.2;
   ctx.stroke();
@@ -1046,6 +1063,10 @@ function renderImperialVioletCrown(ctx, w, h, data, assets, theme) {
   roundRectPath(ctx, w * 0.1, rY, w * 0.8, rH, 16);
   ctx.fillStyle = theme.cardBg1;
   ctx.fill();
+  ctx.save();
+  ctx.clip();
+  drawRankCardBackdrop(ctx, w * 0.1, rY, w * 0.8, rH, theme, 'royal');
+  ctx.restore();
   ctx.strokeStyle = createGoldGradient(ctx, w * 0.1, rY, w * 0.9, rY + rH);
   ctx.lineWidth = 2.8;
   ctx.stroke();
@@ -1254,6 +1275,10 @@ function renderBlockchainNexusSplit(ctx, w, h, data, assets, theme) {
   chamferRectPath(ctx, rx, ry, rw, rh, 18);
   ctx.fillStyle = theme.cardBg1;
   ctx.fill();
+  ctx.save();
+  ctx.clip();
+  drawRankCardBackdrop(ctx, rx, ry, rw, rh, theme, 'cyber');
+  ctx.restore();
   ctx.strokeStyle = createGoldGradient(ctx, rx, ry, rx + rw, ry + rh);
   ctx.lineWidth = 3.2;
   ctx.stroke();
@@ -1406,16 +1431,33 @@ function renderHolographicPrismCard(ctx, w, h, data, assets, theme) {
   drawFittedText(ctx, t.congrats, w * 0.5, badgeY + badgeH / 2, badgeW * 0.88, '900', w * 0.03, 13, '"Montserrat", sans-serif', 'center');
   ctx.restore();
 
-  // Name & Rank inside lower card
+  // Name & Rank inside lower card (with subtle recessed metallic rank plaque detailing)
   ctx.fillStyle = createGoldGradient(ctx, w * 0.18, 0, w * 0.82, 0);
-  drawFittedText(ctx, t.name, w * 0.5, cy + ch * 0.76, cw * 0.88, '900', w * 0.068, 24, '"Montserrat", sans-serif', 'center');
+  drawFittedText(ctx, t.name, w * 0.5, cy + ch * 0.755, cw * 0.88, '900', w * 0.068, 24, '"Montserrat", sans-serif', 'center');
+
+  const hRankX = cx + cw * 0.06;
+  const hRankW = cw * 0.88;
+  const hRankY = cy + ch * 0.818;
+  const hRankH = ch * 0.145;
+  ctx.save();
+  roundRectPath(ctx, hRankX, hRankY, hRankW, hRankH, 18);
+  ctx.fillStyle = 'rgba(4, 10, 28, 0.52)';
+  ctx.fill();
+  ctx.save();
+  ctx.clip();
+  drawRankCardBackdrop(ctx, hRankX, hRankY, hRankW, hRankH, theme, 'diamond');
+  ctx.restore();
+  ctx.strokeStyle = 'rgba(245, 196, 81, 0.35)';
+  ctx.lineWidth = 1.6;
+  ctx.stroke();
+  ctx.restore();
 
   drawRankLines(
     ctx,
     t.rank,
     w * 0.5,
-    cy + ch * 0.89,
-    cw * 0.86,
+    hRankY + hRankH * 0.52,
+    hRankW * 0.92,
     w * 0.05,
     prismBorder,
     '"Orbitron", sans-serif',
@@ -1561,6 +1603,10 @@ function renderTitaniumMetallicShield(ctx, w, h, data, assets, theme) {
   chamferRectPath(ctx, w * 0.09, rY, w * 0.82, rH, 18);
   ctx.fillStyle = theme.cardBg1;
   ctx.fill();
+  ctx.save();
+  ctx.clip();
+  drawRankCardBackdrop(ctx, w * 0.09, rY, w * 0.82, rH, theme, 'diamond');
+  ctx.restore();
   ctx.strokeStyle = createGoldGradient(ctx, w * 0.09, rY, w * 0.91, rY + rH);
   ctx.lineWidth = 3;
   ctx.stroke();
@@ -1679,24 +1725,41 @@ function renderSolarCryptoSummit(ctx, w, h, data, assets, theme) {
   drawFittedText(ctx, t.name, w * 0.5, h * (isSquare ? 0.67 : 0.655), w * 0.88, '900', w * 0.076, 26, '"Montserrat", sans-serif', 'center');
   ctx.restore();
 
-  // Winged Trophy Rank Emblem
+  // Winged Trophy Rank Emblem (with sleek luxury rank plaque & subtle detailing behind)
   const rCenterY = h * (isSquare ? 0.8 : 0.795);
-  ctx.fillStyle = theme.secondary;
-  drawFittedText(ctx, 'FOR ACHIEVING', w * 0.5, rCenterY - h * 0.072, w * 0.6, '700', w * 0.024, 12, '"Montserrat", sans-serif', 'center');
-
-  const solWingW = w * 0.11;
-  const solWingPad = w * 0.02;
+  const sBoxX = w * 0.09;
+  const sBoxW = w * 0.82;
+  const sBoxY = rCenterY - h * 0.096;
+  const sBoxH = h * 0.175;
   ctx.save();
-  ctx.shadowColor = theme.isLight ? 'rgba(180, 83, 9, 0.25)' : 'rgba(251, 191, 36, 0.55)';
+  roundRectPath(ctx, sBoxX, sBoxY, sBoxW, sBoxH, 20);
+  ctx.fillStyle = theme.cardBg1;
+  ctx.fill();
+  ctx.save();
+  ctx.clip();
+  drawRankCardBackdrop(ctx, sBoxX, sBoxY, sBoxW, sBoxH, theme, 'royal');
+  ctx.restore();
+  ctx.strokeStyle = createGoldGradient(ctx, sBoxX, sBoxY, sBoxX + sBoxW, sBoxY + sBoxH);
+  ctx.lineWidth = 2.6;
+  ctx.stroke();
+  ctx.restore();
+
+  ctx.fillStyle = '#FFE38E';
+  drawFittedText(ctx, 'FOR ACHIEVING', w * 0.5, rCenterY - h * 0.068, w * 0.6, '700', w * 0.023, 12, '"Montserrat", sans-serif', 'center');
+
+  const solWingW = w * 0.1;
+  const solWingPad = w * 0.018;
+  ctx.save();
+  ctx.shadowColor = 'rgba(251, 191, 36, 0.5)';
   ctx.shadowBlur = 14;
   const solMetrics = drawRankLines(
     ctx,
     t.rank,
     w * 0.5,
-    rCenterY + h * 0.012,
-    w * 0.82,
-    w * 0.056,
-    getThemeGold(ctx, 0, rCenterY - 45, 0, rCenterY + 45, theme),
+    rCenterY + h * 0.014,
+    w * 0.74,
+    w * 0.052,
+    createGoldGradient(ctx, 0, rCenterY - 45, 0, rCenterY + 45),
     '"Montserrat", sans-serif',
     'center',
     { wingReserve: solWingW + solWingPad }
@@ -1708,8 +1771,8 @@ function renderSolarCryptoSummit(ctx, w, h, data, assets, theme) {
     solMetrics.line1Y,
     solMetrics.line1Width / 2 + solWingPad,
     solWingW,
-    w * 0.062,
-    getThemeGold(ctx, 0, rCenterY - 40, w, rCenterY + 40, theme)
+    w * 0.056,
+    createGoldGradient(ctx, 0, rCenterY - 40, w, rCenterY + 40)
   );
   ctx.restore();
 
@@ -1860,6 +1923,10 @@ function renderMinimalWeb3Exec(ctx, w, h, data, assets, theme) {
   plaqueBg.addColorStop(1, theme.cardBg2);
   ctx.fillStyle = plaqueBg;
   ctx.fill();
+  ctx.save();
+  ctx.clip();
+  drawRankCardBackdrop(ctx, pX, pY, pW, pH, theme, 'royal');
+  ctx.restore();
   ctx.strokeStyle = createGoldCyberGradient(ctx, pX, pY, pX + pW, pY + pH);
   ctx.lineWidth = 3;
   ctx.stroke();

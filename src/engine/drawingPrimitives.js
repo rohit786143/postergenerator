@@ -1811,3 +1811,155 @@ export function drawPlaqueScallopBorder(ctx, x, y, w, h, cut, goldStyle, accentC
   });
   ctx.restore();
 }
+
+/**
+ * Adds subtle, high-craft background detailing INSIDE a clipped Rank / Achievement plaque
+ * (works for both bright & dark themes while preserving razor-sharp foreground text contrast).
+ * Variants: 'royal' | 'cyber' | 'diamond'
+ */
+export function drawRankCardBackdrop(ctx, x, y, w, h, theme, variant = 'royal') {
+  const cPrimary = theme?.primary || '#F5C451';
+  const cSecondary = theme?.secondary || '#00E5FF';
+  const isLight = Boolean(theme?.isLight);
+
+  ctx.save();
+
+  // 1. Subtle Top-to-Bottom Metallic Velvet Depth & Center Soft Spotlight
+  const centerGlow = ctx.createRadialGradient(
+    x + w * 0.5,
+    y + h * 0.52,
+    w * 0.04,
+    x + w * 0.5,
+    y + h * 0.52,
+    w * 0.62
+  );
+  centerGlow.addColorStop(0, isLight ? 'rgba(245, 196, 81, 0.14)' : 'rgba(245, 196, 81, 0.12)');
+  centerGlow.addColorStop(0.55, isLight ? 'rgba(56, 189, 248, 0.06)' : 'rgba(0, 229, 255, 0.05)');
+  centerGlow.addColorStop(1, 'rgba(2, 6, 18, 0.28)');
+  ctx.fillStyle = centerGlow;
+  ctx.fillRect(x, y, w, h);
+
+  // 2. Top-edge polished trophy glass bevel sheen
+  const sheen = ctx.createLinearGradient(x, y, x, y + h * 0.36);
+  sheen.addColorStop(0, 'rgba(255, 255, 255, 0.09)');
+  sheen.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  ctx.fillStyle = sheen;
+  ctx.fillRect(x, y, w, h * 0.36);
+
+  // 3. Variant-specific low-contrast luxury texture (keeps center text 100% readable)
+  if (variant === 'cyber') {
+    // Micro-hexagonal tech grid inside the rank card
+    drawHexGrid(ctx, x, y, w, h, Math.max(14, h * 0.13), cSecondary, 0.07);
+
+    // Symmetrical fine PCB micro-traces hugging left & right outer edges
+    ctx.strokeStyle = cSecondary;
+    ctx.fillStyle = cSecondary;
+    ctx.globalAlpha = 0.24;
+    ctx.lineWidth = 1.2;
+    for (const dir of [-1, 1]) {
+      const startX = dir < 0 ? x : x + w;
+      const midX = startX - dir * w * 0.09;
+      const endX = startX - dir * w * 0.14;
+      ctx.beginPath();
+      ctx.moveTo(startX, y + h * 0.32);
+      ctx.lineTo(midX, y + h * 0.32);
+      ctx.lineTo(endX, y + h * 0.44);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(endX, y + h * 0.44, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.moveTo(startX, y + h * 0.72);
+      ctx.lineTo(midX, y + h * 0.72);
+      ctx.lineTo(endX, y + h * 0.6);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(endX, y + h * 0.6, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (variant === 'diamond') {
+    // Diagonal brushed metallic facet bands
+    ctx.save();
+    for (let i = -2; i <= 5; i++) {
+      const bx = x + (i / 5) * w;
+      const bandGrad = ctx.createLinearGradient(bx, y, bx + h * 0.9, y + h);
+      bandGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
+      bandGrad.addColorStop(0.5, i % 2 === 0 ? 'rgba(245, 196, 81, 0.07)' : 'rgba(56, 189, 248, 0.06)');
+      bandGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.fillStyle = bandGrad;
+      ctx.beginPath();
+      ctx.moveTo(bx, y);
+      ctx.lineTo(bx + w * 0.09, y);
+      ctx.lineTo(bx + w * 0.09 - h * 0.55, y + h);
+      ctx.lineTo(bx - h * 0.55, y + h);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // Crisp left/right diamond accent chevrons
+    ctx.strokeStyle = cPrimary;
+    ctx.globalAlpha = 0.26;
+    ctx.lineWidth = 1.4;
+    for (const dir of [-1, 1]) {
+      const cx = dir < 0 ? x + w * 0.055 : x + w * 0.945;
+      const cy = y + h * 0.5;
+      ctx.beginPath();
+      ctx.moveTo(cx - dir * 7, cy - 12);
+      ctx.lineTo(cx, cy);
+      ctx.lineTo(cx - dir * 7, cy + 12);
+      ctx.stroke();
+    }
+    ctx.restore();
+  } else {
+    // 'royal': Subtle radial victory light rays + delicate horizontal accent bars + edge micro-stars
+    ctx.save();
+    const rcx = x + w * 0.5;
+    const rcy = y + h * 0.55;
+    for (let i = 0; i < 16; i++) {
+      const a1 = (i / 16) * Math.PI * 2;
+      const a2 = a1 + Math.PI / 32;
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(245, 196, 81, 0.055)' : 'rgba(255, 255, 255, 0.03)';
+      ctx.beginPath();
+      ctx.moveTo(rcx, rcy);
+      ctx.arc(rcx, rcy, Math.max(w, h) * 0.72, a1, a2);
+      ctx.closePath();
+      ctx.fill();
+    }
+    // Fine diagonal corner pinstripe accents on far left & right
+    ctx.strokeStyle = cPrimary;
+    ctx.globalAlpha = 0.22;
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(x + 12, y + 12);
+    ctx.lineTo(x + 34, y + 12);
+    ctx.moveTo(x + 12, y + 12);
+    ctx.lineTo(x + 12, y + 32);
+    ctx.moveTo(x + 12, y + h - 12);
+    ctx.lineTo(x + 34, y + h - 12);
+    ctx.moveTo(x + 12, y + h - 12);
+    ctx.lineTo(x + 12, y + h - 32);
+    ctx.stroke();
+
+    // Subtle micro-sparkles along outer side edges (away from text)
+    ctx.globalAlpha = 0.55;
+    drawSparkle(ctx, x + w * 0.075, y + h * 0.24, Math.max(5, h * 0.045), '#FFF4C2');
+    drawSparkle(ctx, x + w * 0.89, y + h * 0.78, Math.max(5, h * 0.042), cSecondary);
+    ctx.restore();
+  }
+
+  // 4. Subtle dark contrast vignette right behind center text so foreground text pops crisply
+  const textBack = ctx.createRadialGradient(
+    x + w * 0.5,
+    y + h * 0.52,
+    w * 0.08,
+    x + w * 0.5,
+    y + h * 0.52,
+    w * 0.45
+  );
+  textBack.addColorStop(0, 'rgba(3, 8, 24, 0.34)');
+  textBack.addColorStop(1, 'rgba(3, 8, 24, 0)');
+  ctx.fillStyle = textBack;
+  ctx.fillRect(x, y, w, h);
+
+  ctx.restore();
+}
