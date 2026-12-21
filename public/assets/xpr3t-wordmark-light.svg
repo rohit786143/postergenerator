@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" width="1200" height="480">
+  <defs>
+    <!-- High-Contrast Brushed Steel-Silver Backslash of X for Bright Themes -->
+    <linearGradient id="xSilverL" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E2E8F0" />
+      <stop offset="26%" stop-color="#94A3B8" />
+      <stop offset="52%" stop-color="#1E293B" />
+      <stop offset="78%" stop-color="#64748B" />
+      <stop offset="100%" stop-color="#334155" />
+    </linearGradient>
+
+    <!-- Vibrant Neon Purple -> Royal Blue -> Electric Cyan Slash of X -->
+    <linearGradient id="xNeonL" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9333EA" />
+      <stop offset="32%" stop-color="#6D28D9" />
+      <stop offset="64%" stop-color="#1D4ED8" />
+      <stop offset="90%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+
+    <!-- Rich Deep Brushed Titanium-Charcoal for p, r, t -->
+    <linearGradient id="darkMetalL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#64748B" />
+      <stop offset="16%" stop-color="#334155" />
+      <stop offset="50%" stop-color="#0F172A" />
+      <stop offset="85%" stop-color="#020617" />
+      <stop offset="100%" stop-color="#1E293B" />
+    </linearGradient>
+
+    <!-- Vibrant Purple -> Royal Blue -> Cyan for 3 -->
+    <linearGradient id="threeNeonL" x1="15%" y1="100%" x2="85%" y2="0%">
+      <stop offset="0%" stop-color="#A21CAF" />
+      <stop offset="30%" stop-color="#6D28D9" />
+      <stop offset="60%" stop-color="#1D4ED8" />
+      <stop offset="88%" stop-color="#0284C7" />
+      <stop offset="100%" stop-color="#06B6D4" />
+    </linearGradient>
+
+    <linearGradient id="bevelLightL" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#475569" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#020617" stop-opacity="0.8" />
+    </linearGradient>
+
+    <linearGradient id="lineLeftL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9333EA" stop-opacity="0" />
+      <stop offset="100%" stop-color="#7C3AED" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="lineRightL" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284C7" stop-opacity="1" />
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0" />
+    </linearGradient>
+
+    <filter id="dropL" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.24" />
+    </filter>
+  </defs>
+
+  <g filter="url(#dropL)">
+    <!-- 1. ICONIC X — Backslash Brushed Steel Arm -->
+    <path
+      d="M 108 58 L 214 58 C 232 58 244 66 254 80 L 456 364 L 352 364 C 334 364 322 356 312 342 L 108 58 Z"
+      fill="url(#xSilverL)"
+      stroke="url(#bevelLightL)"
+      stroke-width="2.5"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M 122 66 L 208 66 L 434 356 L 364 356 Z"
+      fill="none"
+      stroke="#FFFFFF"
+      stroke-opacity="0.28"
+      stroke-width="2"
+    />
+
+    <!-- 2. ICONIC X — Forward-Slash Purple-to-Cyan Arm -->
+    <path
+      d="M 48 366 L 372 34 C 384 22 398 18 416 18 L 516 18 L 194 348 C 180 362 164 366 146 366 L 48 366 Z"
+      fill="url(#xNeonL)"
+      stroke="#FFFFFF"
+      stroke-opacity="0.55"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+    <g stroke="#FFFFFF" stroke-opacity="0.38" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M 118 332 L 178 272 L 204 272 L 268 208" />
+      <path d="M 294 178 L 350 122 L 378 122 L 424 76" />
+      <circle cx="204" cy="272" r="3.5" fill="#FFFFFF" stroke="none" />
+      <circle cx="350" cy="122" r="3.5" fill="#FFFFFF" stroke="none" />
+    </g>
+
+    <!-- 3. LETTER 'p' -->
+    <path
+      d="M 468 170 L 606 170 C 646 170 668 190 660 228 L 652 266 C 644 302 614 320 574 320 L 502 320 L 488 372 L 434 372 L 468 170 Z M 512 276 L 570 276 C 588 276 598 268 602 252 L 606 232 C 610 218 602 212 584 212 L 526 212 L 512 276 Z"
+      fill="url(#darkMetalL)"
+      fill-rule="evenodd"
+      stroke="url(#bevelLightL)"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+
+    <!-- 4. LETTER 'r' -->
+    <path
+      d="M 696 170 L 828 170 L 818 214 L 742 214 L 716 320 L 664 320 L 696 170 Z"
+      fill="url(#darkMetalL)"
+      stroke="url(#bevelLightL)"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+
+    <!-- 5. DIGIT '3' -->
+    <path
+      d="M 852 114 L 986 114 C 1026 114 1046 134 1038 168 L 1033 190 C 1028 212 1012 226 988 232 C 1010 238 1022 254 1016 280 L 1010 306 C 1002 340 974 358 930 358 L 786 358 L 814 314 L 926 314 C 946 314 956 306 960 292 L 963 278 C 966 264 958 256 938 256 L 842 256 L 862 214 L 948 214 C 966 214 976 206 980 192 L 982 180 C 986 166 978 158 958 158 L 866 158 L 852 114 Z"
+      fill="url(#threeNeonL)"
+      stroke="#FFFFFF"
+      stroke-opacity="0.5"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+
+    <!-- 6. LETTER 't' -->
+    <path
+      d="M 1076 114 L 1128 114 L 1116 170 L 1166 170 L 1156 212 L 1106 212 L 1090 284 C 1086 302 1092 310 1110 310 L 1148 310 L 1138 354 L 1084 354 C 1044 354 1026 334 1034 294 L 1052 212 L 1030 212 L 1040 170 L 1062 170 L 1076 114 Z"
+      fill="url(#darkMetalL)"
+      stroke="url(#bevelLightL)"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+  </g>
+
+  <!-- TAGLINE ROW (Deep Royal Navy for Bright Yellow / White Themes) -->
+  <g>
+    <line x1="92" y1="432" x2="214" y2="432" stroke="url(#lineLeftL)" stroke-width="4" stroke-linecap="round" />
+    <circle cx="218" cy="432" r="5.5" fill="#7C3AED" />
+
+    <text
+      x="600"
+      y="443"
+      text-anchor="middle"
+      font-family="Montserrat, 'Segoe UI', Arial, sans-serif"
+      font-size="31"
+      font-weight="700"
+      letter-spacing="5.5"
+      fill="#0B1536"
+    >Trust, Access &amp; Economic Stake</text>
+
+    <circle cx="982" cy="432" r="5.5" fill="#0284C7" />
+    <line x1="986" y1="432" x2="1108" y2="432" stroke="url(#lineRightL)" stroke-width="4" stroke-linecap="round" />
+  </g>
+</svg>
