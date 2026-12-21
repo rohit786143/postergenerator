@@ -1149,38 +1149,54 @@ export function drawXpr3tLogo(ctx, x, y, size, assets, logoMode = 'wordmark', al
 
   const drawTopDarkCurve = (boxLeft, boxRight, boxBottom) => {
     ctx.save();
-    const goldStroke = createGoldGradient(ctx, boxLeft, 0, boxRight + size, boxBottom + size * 0.3);
+    const goldStroke = createGoldGradient(ctx, boxLeft, 0, boxRight + size * 1.2, boxBottom + size * 0.3);
 
     if (align === 'left') {
-      // Sculpted 3-Layer Royal Ribbon Swoosh anchored cleanly to top-left (0,0)
-      const bottomY = boxBottom + size * 0.28;
-      const rightEdgeX = boxRight + size * 1.28;
+      // Straight horizontal base under the ENTIRE logo + tagline, then a smooth 3-layer royal swoop up on the right
+      const bottomY = boxBottom + size * 0.17;
+      const flatEndX = boxRight + size * 0.3;
+      const rightEdgeX = flatEndX + size * 0.88;
 
-      const traceLeftWave = (rx, by, bulgeX = 0, bulgeY = 0) => {
+      const traceLeftWave = (fx, rx, by) => {
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.lineTo(rx, 0);
         ctx.bezierCurveTo(
-          rx - size * 0.34 + bulgeX,
-          by * 0.62 + bulgeY,
-          boxLeft + (boxRight - boxLeft) * 0.62 + bulgeX * 0.5,
-          by * 1.04 + bulgeY,
-          0,
+          rx - size * 0.26,
+          by * 0.72,
+          fx + size * 0.34,
+          by,
+          fx,
           by
         );
+        ctx.lineTo(0, by);
         ctx.closePath();
       };
 
-      // Layer 1: Back metallic gold ribbon wave peeking gracefully behind main canopy
+      const traceLeftEdge = (fx, rx, by) => {
+        ctx.beginPath();
+        ctx.moveTo(rx, 0);
+        ctx.bezierCurveTo(
+          rx - size * 0.26,
+          by * 0.72,
+          fx + size * 0.34,
+          by,
+          fx,
+          by
+        );
+        ctx.lineTo(0, by);
+      };
+
+      // Layer 1: Back metallic gold ribbon wave peeking cleanly below & right
       ctx.save();
       ctx.shadowColor = 'rgba(180, 83, 9, 0.22)';
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = 5;
-      traceLeftWave(rightEdgeX + size * 0.22, bottomY + size * 0.11, size * 0.08, size * 0.05);
-      const backGold = ctx.createLinearGradient(0, 0, rightEdgeX + size * 0.22, bottomY + size * 0.11);
+      traceLeftWave(flatEndX + size * 0.08, rightEdgeX + size * 0.18, bottomY + size * 0.08);
+      const backGold = ctx.createLinearGradient(0, 0, rightEdgeX + size * 0.18, bottomY + size * 0.08);
       backGold.addColorStop(0, '#B45309');
-      backGold.addColorStop(0.42, '#F5C451');
-      backGold.addColorStop(0.75, '#FFF1B8');
+      backGold.addColorStop(0.45, '#F5C451');
+      backGold.addColorStop(0.78, '#FFF1B8');
       backGold.addColorStop(1, '#D97706');
       ctx.fillStyle = backGold;
       ctx.fill();
@@ -1188,7 +1204,7 @@ export function drawXpr3tLogo(ctx, x, y, size, assets, logoMode = 'wordmark', al
 
       // Layer 2: Sleek royal sapphire-blue mid accent wave
       ctx.save();
-      traceLeftWave(rightEdgeX + size * 0.11, bottomY + size * 0.055, size * 0.04, size * 0.025);
+      traceLeftWave(flatEndX + size * 0.04, rightEdgeX + size * 0.09, bottomY + size * 0.04);
       const midAccent = ctx.createLinearGradient(0, 0, rightEdgeX, bottomY);
       midAccent.addColorStop(0, '#1D4ED8');
       midAccent.addColorStop(0.6, '#38BDF8');
@@ -1202,25 +1218,25 @@ export function drawXpr3tLogo(ctx, x, y, size, assets, logoMode = 'wordmark', al
       ctx.shadowColor = 'rgba(4, 9, 27, 0.34)';
       ctx.shadowBlur = 20;
       ctx.shadowOffsetY = 6;
-      traceLeftWave(rightEdgeX, bottomY);
+      traceLeftWave(flatEndX, rightEdgeX, bottomY);
       const navyGrad = ctx.createRadialGradient(
-        boxLeft + (boxRight - boxLeft) * 0.45,
-        bottomY * 0.42,
+        boxLeft + (boxRight - boxLeft) * 0.48,
+        bottomY * 0.44,
         size * 0.08,
-        boxLeft + (boxRight - boxLeft) * 0.45,
-        bottomY * 0.45,
+        boxLeft + (boxRight - boxLeft) * 0.48,
+        bottomY * 0.48,
         rightEdgeX * 0.92
       );
       navyGrad.addColorStop(0, '#102459');
-      navyGrad.addColorStop(0.58, '#071230');
+      navyGrad.addColorStop(0.6, '#071230');
       navyGrad.addColorStop(1, '#030818');
       ctx.fillStyle = navyGrad;
       ctx.fill();
       ctx.restore();
 
-      // Subtle clipped micro-grid / starlight texture inside the velvet canopy
+      // Subtle clipped gloss sheen & delicate inner champagne-gold pinstripe
       ctx.save();
-      traceLeftWave(rightEdgeX, bottomY);
+      traceLeftWave(flatEndX, rightEdgeX, bottomY);
       ctx.clip();
       const gloss = ctx.createLinearGradient(0, 0, rightEdgeX * 0.85, bottomY * 0.7);
       gloss.addColorStop(0, 'rgba(255, 255, 255, 0.08)');
@@ -1229,52 +1245,43 @@ export function drawXpr3tLogo(ctx, x, y, size, assets, logoMode = 'wordmark', al
       ctx.fillStyle = gloss;
       ctx.fillRect(0, 0, rightEdgeX, bottomY);
 
-      // Delicate inner champagne-gold pinstripe inset along the curve
       ctx.strokeStyle = 'rgba(255, 244, 194, 0.42)';
       ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(rightEdgeX - size * 0.14, 0);
-      ctx.bezierCurveTo(
-        rightEdgeX - size * 0.48,
-        bottomY * 0.58,
-        boxLeft + (boxRight - boxLeft) * 0.56,
-        bottomY * 0.94,
-        0,
-        bottomY - size * 0.1
-      );
+      traceLeftEdge(flatEndX - size * 0.04, rightEdgeX - size * 0.11, bottomY - size * 0.07);
       ctx.stroke();
       ctx.restore();
 
       // Crisp metallic gold main rim + specular diamond glint on the swoop
       ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(rightEdgeX, 0);
-      ctx.bezierCurveTo(
-        rightEdgeX - size * 0.34,
-        bottomY * 0.62,
-        boxLeft + (boxRight - boxLeft) * 0.62,
-        bottomY * 1.04,
-        0,
-        bottomY
-      );
+      traceLeftEdge(flatEndX, rightEdgeX, bottomY);
       ctx.strokeStyle = goldStroke;
-      ctx.lineWidth = Math.max(3.8, size * 0.042);
+      ctx.lineWidth = Math.max(3.6, size * 0.04);
       ctx.stroke();
-      drawSparkle(ctx, rightEdgeX - size * 0.48, bottomY * 0.68, size * 0.18, '#FFF8D6');
+      drawSparkle(ctx, flatEndX + size * 0.34, bottomY * 0.84, size * 0.16, '#FFF8D6');
       ctx.restore();
     } else {
-      // Symmetrical 3-Layer Royal Medallion Canopy anchored cleanly to top edge (y = 0)
+      // Symmetrical 3-Layer Royal Canopy: straight horizontal base under the full logo, curving smoothly up on both sides
       const cx = (boxLeft + boxRight) / 2;
-      const halfW = (boxRight - boxLeft) / 2 + size * 1.02;
-      const bottomY = boxBottom + size * 0.26;
+      const flatHalfW = (boxRight - boxLeft) / 2 + size * 0.3;
+      const halfW = flatHalfW + size * 0.78;
+      const bottomY = boxBottom + size * 0.16;
 
-      const traceCenterCanopy = (hw, by) => {
+      const traceCenterCanopy = (fhw, hw, by) => {
         ctx.beginPath();
         ctx.moveTo(cx - hw, 0);
         ctx.lineTo(cx + hw, 0);
-        ctx.bezierCurveTo(cx + hw * 0.74, by * 0.92, cx + hw * 0.38, by, cx, by);
-        ctx.bezierCurveTo(cx - hw * 0.38, by, cx - hw * 0.74, by * 0.92, cx - hw, 0);
+        ctx.bezierCurveTo(cx + hw - size * 0.22, by * 0.72, cx + fhw + size * 0.32, by, cx + fhw, by);
+        ctx.lineTo(cx - fhw, by);
+        ctx.bezierCurveTo(cx - fhw - size * 0.32, by, cx - hw + size * 0.22, by * 0.72, cx - hw, 0);
         ctx.closePath();
+      };
+
+      const traceCenterEdge = (fhw, hw, by) => {
+        ctx.beginPath();
+        ctx.moveTo(cx + hw, 0);
+        ctx.bezierCurveTo(cx + hw - size * 0.22, by * 0.72, cx + fhw + size * 0.32, by, cx + fhw, by);
+        ctx.lineTo(cx - fhw, by);
+        ctx.bezierCurveTo(cx - fhw - size * 0.32, by, cx - hw + size * 0.22, by * 0.72, cx - hw, 0);
       };
 
       // Layer 1: Back metallic gold wave
@@ -1282,7 +1289,7 @@ export function drawXpr3tLogo(ctx, x, y, size, assets, logoMode = 'wordmark', al
       ctx.shadowColor = 'rgba(180, 83, 9, 0.22)';
       ctx.shadowBlur = 14;
       ctx.shadowOffsetY = 5;
-      traceCenterCanopy(halfW + size * 0.2, bottomY + size * 0.1);
+      traceCenterCanopy(flatHalfW + size * 0.07, halfW + size * 0.16, bottomY + size * 0.075);
       const backGold = ctx.createLinearGradient(cx - halfW, 0, cx + halfW, bottomY);
       backGold.addColorStop(0, '#B45309');
       backGold.addColorStop(0.5, '#FFE89E');
@@ -1293,7 +1300,7 @@ export function drawXpr3tLogo(ctx, x, y, size, assets, logoMode = 'wordmark', al
 
       // Layer 2: Royal sapphire accent wave
       ctx.save();
-      traceCenterCanopy(halfW + size * 0.1, bottomY + size * 0.05);
+      traceCenterCanopy(flatHalfW + size * 0.035, halfW + size * 0.08, bottomY + size * 0.038);
       const midBlue = ctx.createLinearGradient(cx - halfW, 0, cx + halfW, 0);
       midBlue.addColorStop(0, '#1D4ED8');
       midBlue.addColorStop(0.5, '#38BDF8');
@@ -1307,8 +1314,8 @@ export function drawXpr3tLogo(ctx, x, y, size, assets, logoMode = 'wordmark', al
       ctx.shadowColor = 'rgba(4, 9, 27, 0.34)';
       ctx.shadowBlur = 20;
       ctx.shadowOffsetY = 6;
-      traceCenterCanopy(halfW, bottomY);
-      const navyGrad = ctx.createRadialGradient(cx, bottomY * 0.4, size * 0.08, cx, bottomY * 0.45, halfW);
+      traceCenterCanopy(flatHalfW, halfW, bottomY);
+      const navyGrad = ctx.createRadialGradient(cx, bottomY * 0.42, size * 0.08, cx, bottomY * 0.48, halfW);
       navyGrad.addColorStop(0, '#102459');
       navyGrad.addColorStop(0.6, '#071230');
       navyGrad.addColorStop(1, '#030818');
@@ -1320,21 +1327,15 @@ export function drawXpr3tLogo(ctx, x, y, size, assets, logoMode = 'wordmark', al
       ctx.save();
       ctx.strokeStyle = 'rgba(255, 244, 194, 0.42)';
       ctx.lineWidth = 1.4;
-      ctx.beginPath();
-      ctx.moveTo(cx + halfW - size * 0.12, 0);
-      ctx.bezierCurveTo(cx + halfW * 0.68, bottomY * 0.84, cx + halfW * 0.34, bottomY - size * 0.08, cx, bottomY - size * 0.08);
-      ctx.bezierCurveTo(cx - halfW * 0.34, bottomY - size * 0.08, cx - halfW * 0.68, bottomY * 0.84, cx - halfW + size * 0.12, 0);
+      traceCenterEdge(flatHalfW - size * 0.04, halfW - size * 0.11, bottomY - size * 0.068);
       ctx.stroke();
 
-      ctx.beginPath();
-      ctx.moveTo(cx + halfW, 0);
-      ctx.bezierCurveTo(cx + halfW * 0.74, bottomY * 0.92, cx + halfW * 0.38, bottomY, cx, bottomY);
-      ctx.bezierCurveTo(cx - halfW * 0.38, bottomY, cx - halfW * 0.74, bottomY * 0.92, cx - halfW, 0);
+      traceCenterEdge(flatHalfW, halfW, bottomY);
       ctx.strokeStyle = goldStroke;
-      ctx.lineWidth = Math.max(3.8, size * 0.042);
+      ctx.lineWidth = Math.max(3.6, size * 0.04);
       ctx.stroke();
 
-      drawSparkle(ctx, cx, bottomY, size * 0.17, '#FFF8D6');
+      drawSparkle(ctx, cx, bottomY, size * 0.16, '#FFF8D6');
       ctx.restore();
     }
     ctx.restore();
